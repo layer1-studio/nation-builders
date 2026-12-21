@@ -4,6 +4,7 @@ Single-page website (2026 redesign)
 FOLDER CONTENTS
 ---------------
 index.html        → the whole website: every section lives on this one page
+profile.html      → winner profile template (one page for every winner)
 css/styles.css    → all styling and animations
 js/content.js     → EDIT THIS to update content and switches (see below)
 js/main.js        → page behaviour: scroll navigation, section highlight,
@@ -24,6 +25,15 @@ address, e.g. https://<site>/?preview=1
 
 Winners, panelists and partner logos are edited in the WINNERS, PANELISTS and
 PARTNERS lists in js/content.js.
+
+WINNER PROFILES
+---------------
+profile.html is one template used for every winner: profile.html?org=<slug>.
+Each winner in WINNERS (js/content.js) has a slug and a profile object
+(industry, size, location, website/social links, about, highlights, quote,
+recognition badges and two gallery photos). The winners list links each
+organization name to its profile. Profiles stay hidden behind showWinners,
+the same as the winners list; ?preview=1 shows them.
 
 REGISTRATION FORM / LEADS
 -------------------------

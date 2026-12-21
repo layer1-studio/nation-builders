@@ -192,7 +192,7 @@
   function renderWinners(year) {
     winnerGrid.innerHTML = (winners[year] || []).map((w, i) => {
       const logo = w.logo ? '<img src="' + esc(w.logo) + '" alt="">' : 'LOGO';
-      const href = w.profileUrl ? esc(w.profileUrl) : '#winners';
+      const href = w.profileUrl ? esc(w.profileUrl) : w.slug ? 'profile.html?org=' + encodeURIComponent(w.slug) + (preview ? '&preview=1' : '') : '#winners';
       return '<li style="animation-delay:' + (i * 0.06) + 's"><a href="' + href + '"><span class="w-logo">' + logo + '</span><span class="w-name">' + esc(w.name) + '</span></a></li>';
     }).join('');
   }

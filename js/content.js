@@ -21,10 +21,42 @@ window.SITE_CONFIG = {
   formFallbackEmail: 'lk_support@greatplacetowork.com',
 };
 
-// Winners by year. `profileUrl` is where the organization name links to (winner web profile page).
-// `logo` is an image path, e.g. 'assets/winners/2027/company.png'.
+// ─────────────── WINNERS & WINNER PROFILES ───────────────
+// Each winner gets a profile page at profile.html?org=<slug>, linked from the
+// winners list. Copy SAMPLE_PROFILE for each winner and replace the details.
+//   slug     → short web-safe id used in the link, e.g. 'marriott-international'
+//   logo     → image path, e.g. 'assets/winners/2027/marriott.png'
+//   profile  → everything shown on the profile page (any field can be left out)
+const SAMPLE_PROFILE = {
+  industry: 'Industry',
+  size: 'Number of employees',
+  location: 'City, Sri Lanka',
+  mapUrl: '',                 // Google Maps link for the location
+  website: '',                // https://...
+  social: { linkedin: '', facebook: '', instagram: '', x: '' },
+  about: 'A short introduction to the organization: what it does, where it operates, and its scale. ' +
+    'This paragraph is supplied by the organization and approved before publishing.',
+  note: '',                   // optional italic note under the introduction
+  highlights: [               // "Nation Building Highlights" (label → value)
+    { label: 'Strongest pillar', value: 'People / Planet / Profit' },
+    { label: 'Area of strength', value: 'To be confirmed' },
+    { label: 'Standout contribution', value: 'To be confirmed' },
+  ],
+  quote: { text: 'Quote from the organization’s leadership on being recognized as a Nation Builder.', name: 'Name', title: 'Designation' },
+  recognitions: [             // badge images, e.g. { image: 'assets/badges/gptw-2026.png', label: 'Great Place To Work® Certified 2026' }
+    { image: '', label: 'Nation Builders: Powered by People 2027' },
+    { image: 'assets/2026/gptw-logo.png', label: 'Great Place To Work® Certified' },
+  ],
+  gallery: ['', ''],          // two photos for "Life at <organization>"
+};
+
 window.WINNERS = {
-  2027: Array.from({ length: 10 }, () => ({ name: 'Name of Organization', logo: '', profileUrl: '' })),
+  2027: Array.from({ length: 10 }, (_, i) => ({
+    slug: 'organization-' + (i + 1),
+    name: 'Name of Organization',
+    logo: '',
+    profile: SAMPLE_PROFILE,
+  })),
 };
 
 // Panelists for the carousel (approximately 5 judges).
